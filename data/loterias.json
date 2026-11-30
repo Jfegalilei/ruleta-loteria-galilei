@@ -3,6 +3,7 @@
     "id": "moto",
     "nombre": "Moto Victory Combat 100",
     "titulo": "Victory Combat 100",
+    "oculta": true,
     "csv": "participantes.csv"
   },
   {
@@ -19,6 +20,25 @@
     "escenaEstilo": "left: 7cqh; height: 48cqh",
     "fondoGanador": "assets/fondo-ganador-viaje.webp",
     "premioEstilo": "left: 0; right: auto; margin: 0; bottom: 29cqh; height: 15cqh",
+    "oculta": true
+  },
+  {
+    "id": "viaje-ps5",
+    "nombre": "Viaje a Santa Marta o Consola PS5",
+    "titulo": "Viaje a Santa Marta o Consola PS5 + GTA 6",
+    "tituloEstilo": "font-size: 4.3cqh; white-space: nowrap",
+    "tituloSeparador": "o",
+    "placaAncho": 1500,
+    "csv": "participantes.csv",
+    "requisitos": {
+      "juegos": 15,
+      "puntaje": 30
+    },
+    "escena": "assets/siderax-viaje-ps5.webp",
+    "premio": "assets/gali-hamaca.webp",
+    "premioEstilo": "left: 0; right: auto; margin: 0; bottom: 28.6cqh; height: 17cqh",
+    "escenaEstilo": "left: 3.9cqh; bottom: .7cqh; width: 85cqh; height: auto",
+    "fondoGanador": "assets/fondo-ganador-viaje-ps5.webp",
     "base": true
   },
   {

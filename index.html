@@ -163,6 +163,13 @@ body.guides .side .guide { opacity: 1; }
   font-size: 6cqh; line-height: 1; letter-spacing: normal; font-kerning: normal; color: var(--n09); text-wrap: balance;
 }
 
+.prize-sep {
+  display: inline-grid; place-items: center; width: 1.35em; height: 1.35em; margin: 0 .2em; vertical-align: .14em;
+  background: #292F36; border: .2cqh solid #8B939E; border-radius: 50%;
+  font-size: .62em; font-weight: 600; line-height: 1; color: #F0F2F5;
+}
+.prize-sep > span { margin-top: -.14em; }
+
 .wheel-wrap { position: absolute; z-index: 1; left: 50%; top: var(--wheel-top); transform: translateX(-50%); width: var(--wheel-size); height: var(--wheel-size); }
 .wheel-wrap > canvas { width: 100%; height: 100%; display: block; }
 /* Estilo 3D del Galiverso: sombra de contacto suave debajo de la ruleta */
@@ -492,6 +499,8 @@ body.idle .toolbar { opacity: 0; pointer-events: none; }
         </filter>
       </defs>
       <text id="wPrize" x="603" y="108" text-anchor="middle" fill="url(#luzCara)" filter="url(#luzCalida)"></text>
+      <!-- el "o" entre dos premios, en un círculo (tituloSeparador) -->
+      <g id="wSep" visibility="hidden"><circle fill="#292F36" fill-opacity=".92" stroke="#FFEBC0" stroke-width="3"/><text text-anchor="middle" fill="#FFFDF4"></text></g>
     </svg>
     <div class="w-bottom">
       <div class="stats">
@@ -599,7 +608,12 @@ body.idle .toolbar { opacity: 0; pointer-events: none; }
     let id = new URLSearchParams(location.search).get("loteria");
     // la elegida se recuerda en este navegador (clave nueva desde que el viaje es la de base, para que todos
     // arranquen en ella); sin elección, abre la marcada con "base": true en loterias.json
-    try { if (id) localStorage.setItem("ruleta6:@loteria2", id); else id = localStorage.getItem("ruleta6:@loteria2"); } catch {}
+    // Las marcadas con "oculta": true no salen en el selector ni se recuerdan; solo abren con ?loteria=<id>
+    const visible = i => LOTERIAS.some(l => l.id === i && !l.oculta);
+    try {
+      if (visible(id)) localStorage.setItem("ruleta6:@loteria2", id);
+      else if (!id) { const g = localStorage.getItem("ruleta6:@loteria2"); if (visible(g)) id = g; }
+    } catch {}
     return LOTERIAS.find(l => l.id === id) || LOTERIAS.find(l => l.base) || LOTERIAS[0];
   })();
   const SAMPLE = LOT.participantes || [];
@@ -1219,7 +1233,7 @@ body.idle .toolbar { opacity: 0; pointer-events: none; }
     cancelAnimationFrame(viajeRaf); if (vid.cancelVideoFrameCallback) vid.cancelVideoFrameCallback(viajeVfc);
     scene.classList.add("sin-ui"); scene.classList.remove("viaje", "sin-fondo"); scene.style.transform = ""; scene.style.opacity = "";
     $("winnerBg").classList.add("sin-fundido"); $("winnerBg").hidden = false; room.hidden = true;
-    ponerPremio(); $("winner").classList.add("previa", "moto-fija"); $("winner").hidden = false;
+    $("winner").classList.add("previa", "moto-fija"); $("winner").hidden = false; ponerPremio();
     // la luz del valle empieza a colarse por la rendija
     doors.classList.add("brillo");
     await wait(1700);
@@ -1516,9 +1530,19 @@ body.idle .toolbar { opacity: 0; pointer-events: none; }
     current.forEach(p => { acc += p.t; starts.push(acc / tot * tau); });
     starts[starts.length - 1] = tau;
   }
+  // Título de arriba; con "tituloSeparador" (loterias.json), por ejemplo "o", esa palabra va en un círculo
+  // gris entre los dos premios
+  function ponerTitulo() {
+    const el = $("prizeEl"), t = state.prize || "", sep = LOT.tituloSeparador;
+    const i = sep ? t.indexOf(` ${sep} `) : -1;
+    if (i < 0) { el.textContent = t; return; }
+    const s = document.createElement("span"); s.className = "prize-sep"; s.append(document.createElement("span"));
+    s.firstChild.textContent = sep;
+    el.replaceChildren(t.slice(0, i + 1), s, t.slice(i + sep.length + 1));
+  }
   function refresh() {
     current = entries(); layout();
-    $("prizeEl").textContent = state.prize;
+    ponerTitulo();
     $("spinBtn").disabled = current.length === 0 || spinning;
     sizeCanvas(wheel); buildFace(); draw();
   }
@@ -1594,7 +1618,7 @@ body.idle .toolbar { opacity: 0; pointer-events: none; }
   $("soundBtn").addEventListener("click", toggleSound);
   $("fsBtn").addEventListener("click", toggleFs);
   $("searchIn").addEventListener("input", renderList);
-  $("prizeIn").addEventListener("input", e => { state.prize = e.target.value; store.set("prize", state.prize); $("prizeEl").textContent = state.prize; });
+  $("prizeIn").addEventListener("input", e => { state.prize = e.target.value; store.set("prize", state.prize); ponerTitulo(); });
   $("shuffleBtn").addEventListener("click", () => {
     const a = state.rows.slice();
     for (let i = a.length - 1; i > 0; i--) { const j = randInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
@@ -1633,18 +1657,37 @@ body.idle .toolbar { opacity: 0; pointer-events: none; }
   // nombre del premio en letras de luz sobre el pedestal: en mayúsculas y achicado si no cabe
   function ponerPlaca() {
     const t = (state.prize || "").toLocaleUpperCase("es"), cara = $("wPrize");
+    const sep = (LOT.tituloSeparador || "").toLocaleUpperCase("es"), corte = sep ? t.indexOf(` ${sep} `) : -1;
+    $("wSep").setAttribute("visibility", "hidden");
     cara.textContent = t; cara.style.fontSize = "";
+    if (corte >= 0) { // dos premios: la palabra del medio guarda el puesto del círculo, sin pintarse
+      const tramo = (txt, dx, fill) => {
+        const s = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+        s.textContent = txt; if (dx) s.setAttribute("dx", dx); if (fill) s.setAttribute("fill", fill); return s;
+      };
+      cara.replaceChildren(tramo(t.slice(0, corte)), tramo(sep, ".5em", "none"), tramo(t.slice(corte + sep.length + 2), ".5em"));
+    }
     try {
-      const largo = cara.getComputedTextLength(), max = 1100;
-      if (largo > max) cara.style.fontSize = (86 * max / largo).toFixed(1) + "px";
+      const largo = cara.getComputedTextLength(), max = LOT.placaAncho || 1100;
+      const px = Math.min(86, 86 * max / largo);
+      if (largo > max) cara.style.fontSize = px.toFixed(1) + "px";
+      if (corte >= 0) {
+        const e = cara.getExtentOfChar(corte), cx = e.x + e.width / 2 + 5, cy = 108 - px * .35;
+        const [aro, letra] = $("wSep").children;
+        aro.setAttribute("cx", cx); aro.setAttribute("cy", cy); aro.setAttribute("r", px * .46);
+        letra.textContent = LOT.tituloSeparador; letra.style.fontSize = px * .58 + "px"; letra.style.letterSpacing = "0";
+        letra.setAttribute("x", cx); letra.setAttribute("y", cy + px * .58 * .25);
+        $("wSep").setAttribute("visibility", "visible");
+      }
     } catch {}
   }
   // selector de lotería: recarga la página con la elegida
-  LOTERIAS.forEach(l => { const o = document.createElement("option"); o.value = l.id; o.textContent = l.nombre || l.titulo || l.id; $("loteriaIn").append(o); });
+  LOTERIAS.filter(l => !l.oculta || l === LOT).forEach(l => { const o = document.createElement("option"); o.value = l.id; o.textContent = l.nombre || l.titulo || l.id; $("loteriaIn").append(o); });
   $("loteriaIn").value = LOT.id;
   if (LOT.premio !== undefined) $("winner").classList.add("premio-propio");
   if (LOT.escena !== undefined) $("headMoto").classList.add("escena-propia");
   if (LOT.escenaEstilo) $("headMoto").style.cssText += ";" + LOT.escenaEstilo; // posición propia (loterias.json)
+  if (LOT.tituloEstilo) $("prizeEl").style.cssText += ";" + LOT.tituloEstilo; // tamaño propio del título de arriba
   if (LOT.premioEstilo) $("wImg").style.cssText += ";" + LOT.premioEstilo; // tamaño propio del premio en el pedestal
   if (LOT.fondoGanador) $("winner").classList.add("fondo-propio");
   if (POR_REVIEWS) document.querySelectorAll(".winner .stat").forEach(el => { el.hidden = !el.classList.contains("rv"); });
