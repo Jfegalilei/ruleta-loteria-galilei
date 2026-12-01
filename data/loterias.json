@@ -59,7 +59,7 @@
     "nombre": "Lavocadería",
     "titulo": "$1.000.000 Pesos",
     "csv": "loteria-lavocaderia.csv",
-    "escena": "assets/siderax-dinero.webp",
+    "escena": "assets/siderax-lavocaderia.webp",
     "premio": "assets/gali-dinero.webp",
     "empresa": "Lavocadería"
   },
