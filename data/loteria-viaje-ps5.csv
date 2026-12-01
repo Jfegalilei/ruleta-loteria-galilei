@@ -11,7 +11,7 @@ a1d60fa3-32e4-4641-bfd2-fee7bd8ebeac,30,62,Lavocadería,133,Adriannis Cervantes
 13ef23bf-f1d9-40c1-9d37-441b21f8ca92,30,38,Mimos,134,Yuribeth Rangel
 87b87424-9857-470a-ae84-6d559db49b23,30,37,Lavocadería,201,Carolina Macias Cuassi
 a1b5712e-a975-4ab2-81c8-a90177e2d457,30,37,Mimos,137,Jesus David Canabal
-60e81bd9-cac0-4607-a0a0-9333f2f64517,30,36,Mimos,139,Marelvis Torres Mendoza
+60e81bd9-cac0-4607-a0a0-9333f2f64517,30,36,Mimos,143,Marelvis Torres Mendoza
 4e5a87d3-3979-48a7-a7eb-226557e31332,30,35,Mimos,70,Wiston Vasquez
 30c163f3-4bc3-4a27-8065-e63b6e7622fd,30,33,Lavocadería,132,Rosvely Gonzalez
 3dfe1c1d-e5a0-486b-847b-bf557746b5c2,30,33,Mimos,153,Yulibeth CHOPERENA
@@ -21,7 +21,7 @@ e0153ab8-37a0-4960-b097-57f07a8d8c8d,29,500,ONI Nikkei,317,Luis Ordoñez
 8e767216-270b-4d13-980d-dfbbcc461b28,29,94,Niku Cartagena,136,YOSELIN CAISEDO
 414ae7b2-e82f-4ea4-8bae-434aff247069,29,66,Niku Medellín,16,Henry Landazábal
 0bf16d74-d2fc-4e90-8647-223d4b5ca041,29,55,Maximo Medellín,117,YOJANA ANDREINA GERARDINO NAVA
-2665d806-012e-473d-9b65-c6cf982c53e9,29,54,Mimos,78,Luisa Vergara
+2665d806-012e-473d-9b65-c6cf982c53e9,29,54,Mimos,98,Luisa Vergara
 47470bb3-1246-4325-95c8-bf3f39b5b98a,29,45,Lavocadería,127,Sebastian Velez
 ddb579c8-8348-4795-96a4-6cffbabdb832,29,39,Mimos,79,Deisy Rojas
 1e574c86-ba59-49b2-a43e-1e3f0a0db674,29,37,Mimos,84,Marielis Michell Villa
@@ -29,7 +29,7 @@ ddb579c8-8348-4795-96a4-6cffbabdb832,29,39,Mimos,79,Deisy Rojas
 735ce9ee-ec6a-4865-a502-056861f95ae9,29,35,Mimos,55,Daniela Polo
 174c4c23-a690-43f1-ab39-5d0ae43b6250,28,67,Maximo Medellín,20,Lizardo Cossio
 ffc2d3c8-dd1d-4323-8fb7-89c68535886a,28,54,Lavocadería,44,Mariana Marin Castaño
-2959831d-8703-4942-8c3c-53d8192c038a,28,48,Mimos,82,Iveth Tuay
+2959831d-8703-4942-8c3c-53d8192c038a,28,48,Mimos,102,Iveth Tuay
 ae2150ec-f2bc-49eb-b347-d014bf48d497,28,31,Smash Avocadería,107,Sonia Garcia
 ca58589c-8c67-4f75-89be-f9f0fa41d4f9,27,203,Maximo Medellín,77,SONIA LIZETH FORERO LEON
 98dd4dcf-805f-497d-9f8f-c726f3433ccd,27,117,Niku Medellín,169,Manuel Blandón
@@ -37,12 +37,12 @@ ca58589c-8c67-4f75-89be-f9f0fa41d4f9,27,203,Maximo Medellín,77,SONIA LIZETH FOR
 860ca4ca-f2da-418c-b877-f0610aa92cd2,26,54,Niku Cartagena,102,LINA AVILA
 94f5b1c8-da98-4d8e-8b40-6b384bce9b42,26,49,Niku Medellín,24,Liliana Arenas
 a55e22b5-46a0-4d3d-828b-660e5b8f421e,26,43,Lavocadería,47,Andrés Isidro
-cffb9f0e-bc08-43a5-81a1-63cc9ecb158c,26,34,Mimos,27,Edglimar Rangel
+cffb9f0e-bc08-43a5-81a1-63cc9ecb158c,26,34,Mimos,47,Edglimar Rangel
 48c73d51-fe12-4b7c-8df7-6dca3c8b0ef8,25,64,Niku Cartagena,59,MIGUEL BERDUGO
 7dcbf6b7-23ee-44cf-84fd-a016216ecadf,25,34,Maximo Medellín,24,JOSE ALEJANDRO ROJAS SERRADA
 f998429a-eebe-45ad-af61-dd5279286d91,24,77,Niku Cartagena,2,JOHANA GIRALDO
 02d18896-2c4b-4264-b45d-961862e9b695,24,34,Mimos,59,Britney Guerrero
-3047070f-29ae-4c37-b4d1-ecb47f2048dc,24,31,Mimos,5,Paula Ochoa
+3047070f-29ae-4c37-b4d1-ecb47f2048dc,24,31,Mimos,28,Paula Ochoa
 985affbc-c52b-4fd6-ac6b-625cc5a5b752,23,295,ONI Nikkei,44,Cristal Rojas
 cdd18796-c82c-4f71-9387-d69eec770fd0,22,42,Maximo Medellín,46,SARA MELISA PARRA CANO
 f6647e28-5b7a-412f-bc5e-1547fc922912,22,39,Lavocadería,50,Juanes Torres
@@ -52,7 +52,7 @@ f6647e28-5b7a-412f-bc5e-1547fc922912,22,39,Lavocadería,50,Juanes Torres
 7a6412c2-2823-4ad0-82cb-605b8e16f5a4,20,47,Mimos,41,Susana Valencia
 0186bbff-4f1b-4111-935a-33bb3629ef44,19,48,Lavocadería,24,Jeanpierre FERRER Mosquera
 5c7ff2ad-fb47-4e43-a830-b916978b2264,19,30,Maximo Medellín,2,GLENDY YELITZA GONZALEZ VALERO
-f069384a-7dfa-40ef-bfb6-6aa845dbed49,18,227,Niku Cartagena,77,RAMIRO JIMENEZ
+f069384a-7dfa-40ef-bfb6-6aa845dbed49,18,227,Niku Cartagena,97,RAMIRO JIMENEZ
 dce96004-431f-49f2-af61-b559f85f216c,18,37,ONI Nikkei,11,Pamela Babativa
 9a58acf3-4d35-4650-b4c6-0779b873cbc6,17,79,Niku Medellín,83,Andrés Rodríguez
 9852adef-1552-4c54-86f8-dcf5c4942f28,17,36,Lavocadería,38,Maria alejandra Gallego perez
