@@ -36,6 +36,7 @@ def norm_col(s):
     """Nombre de columna comparable: sin mayúsculas, tildes ni guiones bajos (tickets_actuales = Tickets actuales)."""
     s = unicodedata.normalize('NFD', (s or '').strip().lower().replace('_', ' '))
     s = re.sub(r'\s+', ' ', ''.join(ch for ch in s if not unicodedata.combining(ch)))
+    s = re.sub(r'^reviews 5 estrellas( [a-z]+)?$', 'reviews', s)  # "Reviews 5 estrellas nov" = "reviews"
     return re.sub(r'^(juegos|puntaje max) (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)[a-z]*$', r'\1', s)  # "Juegos nov" = "juegos", cualquier mes
 
 def col(row, *names):
@@ -60,11 +61,11 @@ def read_csv(name, columnas=(), sumar=False, empresa_fija='', extra=()):
         return []
     with open(p('data', name), encoding='utf-8-sig') as f:
         for x in csv.DictReader(f):
-            nombre = fix_mojibake(col(x, 'Player', 'Nombre', 'Jugador', 'ambassador_name').strip())
+            nombre = fix_mojibake(col(x, 'Player', 'Nombre', 'Jugador', 'ambassador_name', 'Employee').strip())
             empresa = fix_mojibake(col(x, 'Empresa', 'company', 'Company', 'company_name').strip()) or empresa_fija  # Auteco: el export no trae empresa
             if not nombre:
                 continue
-            pid = col(x, 'Player id', 'id') or hashlib.sha1(clave_persona(nombre, empresa).encode()).hexdigest()
+            pid = col(x, 'Player id', 'Employee id', 'id') or hashlib.sha1(clave_persona(nombre, empresa).encode()).hexdigest()
             year = num(col(x, 'Year', 'Anio', 'Año'))
             row = {
                 'id': pid[:8],

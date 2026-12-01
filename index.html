@@ -1480,12 +1480,12 @@ body.idle .toolbar { opacity: 0; pointer-events: none; }
     const rows = parseCSV(text);
     if (rows.length < 2) throw new Error("El archivo no tiene filas de participantes.");
     const h = rows[0].map(s => s.trim().toLowerCase().replace(/_/g, " ").normalize("NFD").replace(/[̀-ͯ]/g, "")
-      .replace(/^(juegos|puntaje max) (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)[a-z]*$/, "$1")); // tickets_actuales = tickets actuales; "Juegos nov" = "juegos"
+      .replace(/^reviews 5 estrellas( [a-z]+)?$/, "reviews").replace(/^(juegos|puntaje max) (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)[a-z]*$/, "$1")); // tickets_actuales = tickets actuales; "Juegos nov" = "juegos"
     const col = names => h.findIndex(x => names.includes(x));
-    const iN = col(["player", "nombre", "name", "jugador", "participante", "ambassador name"]);
+    const iN = col(["player", "nombre", "name", "jugador", "participante", "ambassador name", "employee"]);
     const iC = col(["empresa", "compania", "company", "cliente", "company name"]);
     const iL = col(["location", "location_name", "sede", "ubicacion", "locacion", "punto", "rol"]);
-    const iId = col(["player id", "id", "documento", "cedula"]);
+    const iId = col(["player id", "employee id", "id", "documento", "cedula"]);
     const iT = col([...(POR_REVIEWS ? ["reviews", "resenas", "total reviews", "cantidad de reviews", "numero de reviews", "matched reviews"] : []),
       "tickets actuales", "tickets", "galitickets", "boletas", "oportunidades"]);
     const iG = col(["games played", "partidas", "juegos", "juegos en el mes"]);
