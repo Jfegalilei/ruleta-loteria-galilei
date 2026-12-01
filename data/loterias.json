@@ -29,7 +29,7 @@
     "tituloEstilo": "font-size: 4.3cqh; white-space: nowrap",
     "tituloSeparador": "o",
     "placaAncho": 1500,
-    "csv": "participantes.csv",
+    "csv": "loteria-viaje-ps5.csv",
     "requisitos": {
       "juegos": 15,
       "puntaje": 30

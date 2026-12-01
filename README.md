@@ -80,7 +80,7 @@ El selector "Lotería activa" (panel, tecla E) cambia entre las loterías de `da
 | --- | --- | --- | --- |
 | `moto` | Moto Victory Combat 100 | `data/participantes.csv` | Siderax con la moto y moto con Gali |
 | `viaje` | Viaje a Santa Marta ("Finde de lujo en Santa Marta") | `data/participantes.csv` (la misma lista de la moto) | Siderax de vacaciones (camisa hawaiana, tiquetes y tabla de surf; imagen del equipo) junto a la tarjeta del hotel, con un parasol y un balón tapando su esquina de abajo a la izquierda (íconos 3D del equipo), debajo de la ruleta (`siderax-viaje.webp`); la tarjeta sale de los recursos del anuncio de Figma "Anuncio Experiencia Hotel Perla Roca v4" (Galiverso, nodo 15736:3782) |
-| `viaje-ps5` | Viaje a Santa Marta o Consola PS5 + GTA 6 (quien gana escoge) | `data/participantes.csv` | Debajo de la ruleta (`siderax-viaje-ps5.webp`): tarjeta de la PS5 y el juego a la izquierda, Siderax con la consola y la tabla en el centro (imagen del equipo, sin reflejar por la interrogación y el logo) y la foto del hotel con parasol y balón a la derecha. En el anuncio, `fondo-ganador-viaje-ps5.webp` y Gali en la hamaca |
+| `viaje-ps5` | Viaje a Santa Marta o Consola PS5 + GTA 6 (quien gana escoge) | `data/loteria-viaje-ps5.csv` (noviembre) | Debajo de la ruleta (`siderax-viaje-ps5.webp`): tarjeta de la PS5 y el juego a la izquierda, Siderax con la consola y la tabla en el centro (imagen del equipo, sin reflejar por la interrogación y el logo) y la foto del hotel con parasol y balón a la derecha. En el anuncio, `fondo-ganador-viaje-ps5.webp` y Gali en la hamaca |
 | `auteco` | Auteco ($5.000.000 Pesos) | `data/loteria-auteco.csv` | Siderax con el dinero debajo de la ruleta (`siderax-dinero.webp`) y Gali con el dinero en el anuncio (`gali-dinero.webp`) |
 | `reviews` | Reseñas ($500.000 Pesos) | `data/loteria-reviews.csv` | Siderax con el dinero debajo de la ruleta (`siderax-dinero.webp`) y Gali con el dinero en el anuncio (`gali-dinero.webp`) |
 
@@ -100,7 +100,7 @@ El selector "Lotería activa" (panel, tecla E) cambia entre las loterías de `da
 ## Datos de octubre 2026 (rifas de noviembre)
 
 - Viaje a Santa Marta (y la lista de la moto, que es la misma): `insights-export (47).csv`, export de Gali Admin con `Player id`, `Games played`, `Max score`, `Empresa`, `Tickets actuales`, `Player` (sin sede).
-- Auteco: cuentan solo los tickets (los escaneos no suman; si se quisiera, `"sumarComoTickets": ["Escaneos"]` en `loterias.json`). Archivo: `insights-export (46).csv`, con `Juegos oct` y `Puntaje max oct` (el build y el panel reconocen `Juegos <mes>`/`Puntaje max <mes>` de septiembre y octubre).
+- Auteco: cuentan solo los tickets (los escaneos no suman; si se quisiera, `"sumarComoTickets": ["Escaneos"]` en `loterias.json`). Archivo: `insights-export (46).csv`, con `Juegos oct` y `Puntaje max oct` (el build y el panel reconocen `Juegos <mes>`/`Puntaje max <mes>` de cualquier mes).
 - Reseñas: `reviews.csv`, ya agregado por persona: `ambassador_name`, `company_name`, `matched_reviews` (sin sede).
 
 ## Hacer cambios

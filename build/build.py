@@ -35,7 +35,8 @@ def num(v):
 def norm_col(s):
     """Nombre de columna comparable: sin mayúsculas, tildes ni guiones bajos (tickets_actuales = Tickets actuales)."""
     s = unicodedata.normalize('NFD', (s or '').strip().lower().replace('_', ' '))
-    return re.sub(r'\s+', ' ', ''.join(ch for ch in s if not unicodedata.combining(ch)))
+    s = re.sub(r'\s+', ' ', ''.join(ch for ch in s if not unicodedata.combining(ch)))
+    return re.sub(r'^(juegos|puntaje max) (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)[a-z]*$', r'\1', s)  # "Juegos nov" = "juegos", cualquier mes
 
 def col(row, *names):
     cols = {norm_col(k): v for k, v in row.items() if k is not None}
@@ -72,8 +73,8 @@ def read_csv(name, columnas=(), sumar=False, empresa_fija='', extra=()):
                 'l': fix_mojibake(col(x, 'Location', 'Sede', 'location_name', 'Rol').strip()),  # Auteco: el rol hace de sede
                 # en Reviews, cada review es un ticket; "extra" suma otras columnas como tickets (Auteco: Escaneos)
                 't': num(col(x, *columnas, 'Tickets actuales', 'Tickets')) + sum(num(col(x, c)) for c in extra),
-                'g': num(col(x, 'Games played', 'Partidas', 'Juegos sept', 'Juegos oct', 'Juegos')),
-                's': num(col(x, 'Max score', 'Puntaje maximo', 'Puntaje max sept', 'Puntaje max oct', 'Puntaje máximo')),
+                'g': num(col(x, 'Games played', 'Partidas', 'Juegos')),
+                's': num(col(x, 'Max score', 'Puntaje maximo', 'Puntaje max', 'Puntaje máximo')),
                 '_y': year,
             }
             prev = people.get(pid)
