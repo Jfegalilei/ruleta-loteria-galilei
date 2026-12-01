@@ -55,6 +55,15 @@
     "empresa": "Auteco"
   },
   {
+    "id": "lavocaderia",
+    "nombre": "Lavocadería",
+    "titulo": "$1.000.000 Pesos",
+    "csv": "loteria-lavocaderia.csv",
+    "escena": "assets/siderax-dinero.webp",
+    "premio": "assets/gali-dinero.webp",
+    "empresa": "Lavocadería"
+  },
+  {
     "id": "reviews",
     "nombre": "Reseñas",
     "titulo": "$500.000 Pesos",
